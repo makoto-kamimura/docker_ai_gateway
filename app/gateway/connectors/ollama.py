@@ -56,12 +56,3 @@ class OllamaConnector(BaseLLMConnector):
                         content = chunk.get("message", {}).get("content", "")
                         if content:
                             yield content
-
-    async def is_model_available(self) -> bool:
-        try:
-            async with httpx.AsyncClient(timeout=httpx.Timeout(5.0)) as client:
-                resp = await client.get(f"{self._base_url}/api/tags")
-                tags = resp.json().get("models", [])
-                return any(t["name"].startswith(self._model) for t in tags)
-        except Exception:
-            return False
