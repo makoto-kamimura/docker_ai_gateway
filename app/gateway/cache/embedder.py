@@ -34,17 +34,6 @@ async def embed_local(text: str) -> list[float]:
     return await _ollama_embed(text)
 
 
-async def is_available() -> bool:
-    """埋め込みプロバイダーが 1 つ以上利用可能かどうかを確認する。"""
-    try:
-        await _ollama_embed("test")
-        return True
-    except Exception:
-        pass
-    openai_cfg = settings.llm.providers.get("openai")
-    return bool(openai_cfg and openai_cfg.api_key)
-
-
 async def _ollama_embed(text: str) -> list[float]:
     async with httpx.AsyncClient(timeout=httpx.Timeout(30.0)) as client:
         resp = await client.post(
